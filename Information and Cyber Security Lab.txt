@@ -1,0 +1,70 @@
+Course Outcomes: Students should be able to
+1. Apply fundamental security principles and techniques to ensure the CIA.
+2. Implement security mechanisms for protecting data, applications, and networks.
+3. Analyze programs/systems to identify vulnerabilities and risks.
+4. Demonstrate testing, evaluation, and documentation of security solutions. 
+
+
+
+
+Suggested List of Laboratory Assignments
+
+1. Implement the cipher algorithms for both encryption and decryption. 
+Test the algorithms with various shift values and demonstrate how the shift impacts
+the encryption.
+a. Caesar
+b. Playfair
+c. Rail Fence
+d. Hill
+2. Write a program to generate the public and private keys for the RSA algorithm.
+Implement the encryption and decryption processes to securely transmit a message.
+3. Implement the Advanced Encryption Standard (AES) algorithm to perform both
+encryption and decryption operations on a user-provided input (string or file).
+Use any standard cryptographic library available in Java, Python, or C++ to ensure
+secure data handling.
+4. Implement the MD5 hashing algorithm to compute the hash value (message digest) for
+various input strings. Use a built-in cryptographic library available in Java, Python, or
+C++ to ensure accurate and secure hash computation.
+5. File Analysis : Explore the Portable Executable (PE) / Executable and Linkable Format
+(ELF) File Analysis file format using a tool like PEview or CFF Explorer or readelf.
+Analyze a given executable and identify sections, headers, and metadata.
+6. XSS Vulnerability Exploitation: Use Burp Suite to find and exploit XSS vulnerabilities
+on a test website.
+
+
+
+
+
+Additional List of Laboratory Assignments
+
+1. File Analysis : Use PEStudio or Ghirda to analyze a sample PE or ELF file and identify
+its sections, imports, and exports.
+2. Windows Firewall Configuration: Configure Windows Firewall to block or allow
+specific ports and applications. Test the effectiveness by checking port accessibility.
+3. Linux Firewall Configuration: Configure a basic firewall using iptables on a Linux
+machine, defining rules for incoming and outgoing traffic.
+4. SQL Injection Vulnerability Exploitation: Use Burp Suite to find and exploit SQL
+injection vulnerabilities in a sample website.
+5. Use online OSINT tools (e.g., IPinfo.io, Shodan, Whois, DomainTools,
+Have I Been Pwned) to perform IP and domain information gathering, including
+geolocation, ownership, and registration details, and to identify data leaks or breaches
+linked to given email addresses.
+6. ExifTool for Metadata Extraction: Using ExifTool, extract metadata from a given
+image and locate the geographic coordinates.
+7. File Recovery with PhotoRec: Use PhotoRec to recover deleted files from a sample
+disk image.
+8. USB History Investigation with Autopsy/FTK: Using Autopsy or FTK Imager,
+investigate USB history and identify any files that were transferred from or
+to the USB drive.
+9. Set up two systems where one system generates continuous ICMP requests to another
+and observe the impact on system performance and availability over time.
+
+
+
+
+
+Textbooks
+1. P. Azad and P. Pathan, “Practical Cryptography: Algorithms and Implementations
+Using C++”, CRC Press, 2021.
+2. M. Sikorski and A. Honig, “Practical Malware Analysis: The Hands-On Guide to
+Dissecting Malicious Software”, No Starch Press, 2012.
