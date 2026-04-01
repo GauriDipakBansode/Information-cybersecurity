@@ -1,0 +1,50 @@
+package ICS_Assignments;
+
+import java.util.*;
+public class Caesar_Cipher{
+
+	public static String fun(String s, int key) {
+
+		int n = s.length();
+		String str = "";
+
+		for(int i=0;i<n;i++) {
+			char ch = s.charAt(i);
+			if(Character.isUpperCase(ch)) {
+				ch = (char)((int)(ch) + key - 65 % 26 + 65);
+				str += ch;
+			}else {
+				ch = (char)((int)(ch) + key - 97 % 26 + 97);
+				str += ch;
+			}
+		}
+		
+		return str;
+
+	}
+
+	public static void main(String[] args) {
+
+		Scanner sc = new Scanner(System.in);
+
+		System.out.println("Enter string for encryption:: ");
+
+		String s = sc.next();
+
+		System.out.print("Enter key:: ");
+
+		int key = sc.nextInt();
+
+		System.out.println();
+
+		System.out.println("Plain text:: "+ s);
+
+		System.out.println("Key:: "+ key);
+
+		System.out.println("Cipher text:: " + fun(s, key));
+
+		
+
+	}
+
+}

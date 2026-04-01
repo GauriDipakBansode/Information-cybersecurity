@@ -1,0 +1,66 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Caesar_Cipher",
+      "request": "launch",
+      "mainClass": "ICS_Assignments.Caesar_Cipher",
+      "projectName": ""
+    },
+    {
+      "type": "java",
+      "name": "GFG",
+      "request": "launch",
+      "mainClass": "GFG",
+      "projectName": ""
+    },
+    {
+      "type": "java",
+      "name": "GFG",
+      "request": "launch",
+      "mainClass": "ICS_Assignments/ICS_Assignments.GFG",
+      "projectName": "ICS_Assignments"
+    },
+    {
+      "type": "java",
+      "name": "md5",
+      "request": "launch",
+      "mainClass": "md5",
+      "projectName": ""
+    },
+    {
+      "type": "java",
+      "name": "RSAKeyGeneration",
+      "request": "launch",
+      "mainClass": "RSAKeyGeneration",
+      "projectName": ""
+    },
+    {
+      "type": "java",
+      "name": "GfG",
+      "request": "launch",
+      "mainClass": "GfG",
+      "projectName": ""
+    },
+    {
+      "name": "C/C++ Runner: Debug Session",
+      "type": "cppdbg",
+      "request": "launch",
+      "args": [],
+      "stopAtEntry": false,
+      "externalConsole": true,
+      "cwd": "c:/Users/Admin/Desktop/UIT2023811_ICS/ICS_Assignments1",
+      "program": "c:/Users/Admin/Desktop/UIT2023811_ICS/ICS_Assignments1/build/Debug/outDebug",
+      "MIMode": "gdb",
+      "miDebuggerPath": "gdb",
+      "setupCommands": [
+        {
+          "description": "Enable pretty-printing for gdb",
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        }
+      ]
+    }
+  ]
+}
