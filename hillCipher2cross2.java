@@ -1,5 +1,5 @@
 // Java code to implement Hill Cipher (2x2)
-class HillCipher2cross2 {
+class hillCipher2cross2 {
 
     // Function to generate 2x2 key matrix from key string
     static void getKeyMatrix(String key, int keyMatrix[][]) {

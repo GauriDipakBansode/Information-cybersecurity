@@ -1,5 +1,4 @@
-package ICS_Assignments;  // Package name (used to organize classes)
-
+import java.io.File;
 import java.util.*;  // Importing Scanner and other utility classes
 
 // Class definition
@@ -51,27 +50,83 @@ public class Caesar_Cipher {
     // Main method (entry point of program)
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);  // Create Scanner object for input
+        Scanner sc = new Scanner(System.in);
 
-        // Ask user to enter string
-        System.out.println("Enter string for encryption:: ");
+        while (true) {   // Loop for menu
 
-        String s = sc.next();  // Read input string (single word)
+            // Menu options
+            System.out.println("\n===== Caesar Cipher Menu =====");
+            System.out.println("1. String Input");
+            System.out.println("2. File Input");
+            System.out.println("3. Exit");
+            System.out.print("Enter your choice: ");
 
-        // Ask user to enter key
-        System.out.print("Enter key:: ");
+            int choice = sc.nextInt();
+            sc.nextLine(); // Clear buffer
 
-        int key = sc.nextInt();  // Read integer key
+            // OPTION 1: STRING INPUT
+            if (choice == 1) {
 
-        System.out.println();
+                System.out.print("Enter string: ");
+                String s = sc.nextLine();
 
-        // Display original input
-        System.out.println("Plain text:: " + s);
+                System.out.print("Enter key: ");
+                int key = sc.nextInt();
 
-        // Display key used
-        System.out.println("Key:: " + key);
+                String result = fun(s, key);
 
-        // Call function and display encrypted result
-        System.out.println("Cipher text:: " + fun(s, key));
+                System.out.println("Encrypted Text: " + result);
+            }
+
+            // OPTION 2: FILE INPUT
+            else if (choice == 2) {
+
+                try {
+                    System.out.print("Enter file path: ");
+                    String path = sc.nextLine();
+
+                    System.out.print("Enter key: ");
+                    int key = sc.nextInt();
+                    sc.nextLine();
+
+                    File file = new File(path);
+                    Scanner fileReader = new Scanner(file);
+
+                    String content = "";
+
+                    // Read full file
+                    while (fileReader.hasNextLine()) {
+                        content += fileReader.nextLine() + "\n";
+                    }
+
+                    fileReader.close();
+
+                    // Encrypt file content
+                    String result = fun(content, key);
+
+                    System.out.println("\nEncrypted File Content:\n");
+                    System.out.println(result);
+
+                } catch (Exception e) {
+                    System.out.println("Error reading file!");
+                }
+            }
+
+            // OPTION 3: EXIT
+            else if (choice == 3) {
+                System.out.println("Exiting program...");
+                break;
+            }
+
+            // INVALID CHOICE
+            else {
+                System.out.println("Invalid choice! Try again.");
+            }
+        }
+
+        sc.close();
     }
 }
+
+
+    

@@ -1,7 +1,7 @@
 // Import BigInteger class for handling large numbers
 import java.math.BigInteger;
 
-class GfG {
+class rsa {
 
     // Function to compute (base^expo) mod m
     // This is efficient modular exponentiation
@@ -51,7 +51,7 @@ class GfG {
             // Check if e and phi are coprime
             if (e.gcd(phi).equals(BigInteger.ONE)) {
                 break;
-            }
+            } 
         }
 
         /*

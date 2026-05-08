@@ -1,72 +1,173 @@
-// Importing required libraries for hashing
+// Importing required libraries
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.*;
+import java.io.*;
 
-// Class name (should ideally start with capital letter → Md5)
 public class md5 {
 
-    public static void main(String[] args) {
+    // ===================== INPUT FUNCTION =====================
+    public static String inputData(Scanner sc) {
 
-        // Step 1: Define input message (data to hash)
-        String inputstring = "This is a message sent by a computer user.";
+        System.out.println("\nSelect Input Type:");
+        System.out.println("1. Single Word");
+        System.out.println("2. Full Line");
+        System.out.println("3. File Input");
+        System.out.print("Enter choice: ");
+
+        int type = sc.nextInt();
+        sc.nextLine();
+
+        String data = "";
 
         try {
-            /*
-             Step 2: Create MessageDigest object
-             "MD5" specifies the hashing algorithm
-            */
+            if (type == 1) {
+                System.out.print("Enter word: ");
+                data = sc.next();
+                sc.nextLine();
+            }
+
+            else if (type == 2) {
+                System.out.print("Enter line: ");
+                data = sc.nextLine();
+            }
+
+            else if (type == 3) {
+                System.out.print("Enter file path: ");
+                String path = sc.nextLine();
+
+                File file = new File(path);
+                Scanner fileReader = new Scanner(file);
+
+                while (fileReader.hasNextLine()) {
+                    data += fileReader.nextLine() + "\n";
+                }
+
+                fileReader.close();
+            }
+
+            else {
+                System.out.println("Invalid input type!");
+            }
+
+        } catch (Exception e) {
+            System.out.println("Error reading file!");
+        }
+
+        return data;
+    }
+
+    // ===================== VALIDATION FUNCTION =====================
+    public static boolean validate(String input) {
+        if (input == null || input.isEmpty()) {
+            System.out.println("Invalid input! Cannot be empty.");
+            return false;
+        }
+        return true;
+    }
+
+    // ===================== MD5 HASH FUNCTION =====================
+    public static String md5Hash(String inputstring) {
+
+        try {
             MessageDigest md = MessageDigest.getInstance("MD5");
-
-            /*
-             Step 3: Convert input string into bytes
-             and update the digest
-            */
             md.update(inputstring.getBytes());
-
-            /*
-             Step 4: Perform hashing
-             digest() returns byte array (raw hash)
-            */
             byte[] digest = md.digest();
 
-            // Step 5: Print heading
-            System.out.println("Hash of the input string:");
-
-            /*
-             Step 6: Convert byte array into hexadecimal format
-             (because raw bytes are not human-readable)
-            */
             StringBuilder hexString = new StringBuilder();
 
             for (byte b : digest) {
-
-                /*
-                 Convert each byte to hex:
-                 0xff & b ensures unsigned value (0–255)
-                */
                 String hex = Integer.toHexString(0xff & b);
-
-                /*
-                 If hex value is single digit (like 'a'),
-                 prepend '0' → '0a' to maintain consistency
-                */
                 if (hex.length() == 1)
                     hexString.append('0');
-
-                // Append hex value to final string
                 hexString.append(hex);
             }
 
-            // Step 7: Print final hash value
-            System.out.println(hexString.toString());
+            return hexString.toString();
 
         } catch (NoSuchAlgorithmException e) {
-
-            /*
-             Exception handling:
-             If MD5 algorithm is not found (rare case)
-            */
             e.printStackTrace();
         }
+
+        return null;
+    }
+
+    // ===================== COMPARE FUNCTION =====================
+    /*
+     Compares two inputs and their hashes
+    */
+    public static void compareInputs(Scanner sc) {
+
+        System.out.println("\n--- Input 1 ---");
+        String input1 = inputData(sc);
+
+        System.out.println("\n--- Input 2 ---");
+        String input2 = inputData(sc);
+
+        if (validate(input1) && validate(input2)) {
+
+            String hash1 = md5Hash(input1);
+            String hash2 = md5Hash(input2);
+
+            System.out.println("\nHash 1: " + hash1);
+            System.out.println("Hash 2: " + hash2);
+
+            // Check equality
+            if (hash1.equals(hash2)) {
+                System.out.println("Result: SAME HASH (Same Content)");
+            } else {
+                System.out.println("Result: DIFFERENT HASH (Content Changed)");
+            }
+        }
+    }
+
+    // ===================== MAIN FUNCTION =====================
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        while (true) {
+
+            // ===== MENU =====
+            System.out.println("\n===== MD5 MENU =====");
+            System.out.println("1. Generate Hash");
+            System.out.println("2. Compare Two Inputs");
+            System.out.println("3. Exit");
+            System.out.print("Enter your choice: ");
+
+            int choice = sc.nextInt();
+            sc.nextLine();
+
+            // OPTION 1
+            if (choice == 1) {
+
+                String input = inputData(sc);
+
+                if (validate(input)) {
+
+                    String hash = md5Hash(input);
+
+                    System.out.println("\nHash of input:");
+                    System.out.println(hash);
+                }
+            }
+
+            // OPTION 2
+            else if (choice == 2) {
+                compareInputs(sc);
+            }
+
+            // EXIT
+            else if (choice == 3) {
+                System.out.println("Exiting...");
+                break;
+            }
+
+            else {
+                System.out.println("Invalid choice!");
+            }
+        }
+
+        sc.close();
     }
 }
